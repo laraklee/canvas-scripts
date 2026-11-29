@@ -58,7 +58,13 @@ tools and for shell commands. This lives in your personal Claude settings
   your saved logins. They still ask you first.
 - `allowRead`: the sandbox may read the Node program folder (node, npm, clasp) and
   the gitleaks program. Without these, `npm run scan` and every commit fail.
+  (Not `npx clasp`: npx could run a copy of clasp from inside the project, unsandboxed.)
 - Once this is on, Claude can't edit Claude settings files. You paste changes yourself.
+- This repo's own `.claude/settings.json` adds the rest, so it applies on every computer:
+  `clasp run` asks first, and the files that run outside the sandbox (the scan scripts
+  run by the after-edit hook, git hooks, `.git/config`, the ESLint config,
+  `node_modules`) can't be written by Claude's shell commands, and its Edit tool asks you
+  before changing them. Because of that, run `npm install` in your own Terminal.
 
 **Steps (Mac)**
 
@@ -78,7 +84,7 @@ tools and for shell commands. This lives in your personal Claude settings
      "sandbox": {
        "enabled": true,
        "allowUnsandboxedCommands": false,
-       "excludedCommands": ["clasp *", "npx clasp *", "git push *"],
+       "excludedCommands": ["clasp *", "git push *"],
        "filesystem": {
          "allowRead": ["~/.local/node", "~/.local/bin/gitleaks"]
        }

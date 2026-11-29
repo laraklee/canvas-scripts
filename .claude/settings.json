@@ -15,11 +15,32 @@
       "Bash(clasp deploy *)",
       "Bash(clasp undeploy *)",
       "Bash(clasp delete *)",
+      "Bash(clasp run *)",
       "Bash(npx clasp *)",
       "Bash(git push *)",
       "Bash(npm install *)",
-      "Bash(curl *)"
+      "Bash(curl *)",
+      "Edit(/scripts/**)",
+      "Edit(/.githooks/**)",
+      "Edit(/.git/config)",
+      "Edit(/.git/hooks/**)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/eslint.config.cjs)",
+      "Edit(/node_modules/**)"
     ]
+  },
+  "sandbox": {
+    "filesystem": {
+      "denyWrite": [
+        "scripts",
+        ".githooks",
+        ".git/config",
+        ".git/hooks",
+        ".claude/hooks",
+        "eslint.config.cjs",
+        "node_modules"
+      ]
+    }
   },
   "hooks": {
     "PostToolUse": [
