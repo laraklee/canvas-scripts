@@ -35,10 +35,75 @@ Start Claude Code in this folder and paste this:
 >    `pip3 install --user pypdf`.
 > 8. Run `npm run scan` and summarize the results for me. Don't fix anything yet,
 >    and don't commit yet.
+> 9. Walk me through "Lock Claude to the code folder" below.
 
 If the scan finds a Canvas token, **revoke it in Canvas first**: go to Account > Settings >
 Approved Integrations. Deleting it from the code isn't enough, because the old copy
 still works until it's revoked.
+
+## Lock Claude to the code folder (every computer)
+
+Claude Code should only be able to read and write inside `~/code`, for its own file
+tools and for shell commands. This lives in your personal Claude settings
+(`~/.claude/settings.json`), not in this repo, so each computer needs it once.
+
+**What it does**
+
+- `blockReads…` / `blockWrites…`: Claude's Read, Edit, Write and Grep tools refuse
+  anything outside `~/code`, in every permission mode, including auto mode.
+- `sandbox`: shell commands run in an operating-system sandbox. They can read only
+  `~/code` (plus git's own settings) and write only inside it.
+  `allowUnsandboxedCommands: false` removes Claude's way to ask to run outside it.
+- `excludedCommands`: `clasp` and `git push` run outside the sandbox because they need
+  your saved logins. They still ask you first.
+- `allowRead`: the sandbox may read the Node program folder (node, npm, clasp) and
+  the gitleaks program. Without these, `npm run scan` and every commit fail.
+- Once this is on, Claude can't edit Claude settings files. You paste changes yourself.
+
+**Steps (Mac)**
+
+1. Open the file: `open -e ~/.claude/settings.json` (create it if it doesn't exist).
+2. In TextEdit, turn off **Edit › Substitutions › Smart Quotes**.
+3. Ask Claude for the complete file text (this block merged with any settings already
+   in the file, such as `"theme"`, and with your real home folder in place of
+   `/Users/YOUR-NAME`). Select all in TextEdit, paste it, and save.
+
+   ```json
+   {
+     "permissions": {
+       "additionalDirectories": ["/Users/YOUR-NAME/code"],
+       "blockReadsOutsideWorkingDirectories": true,
+       "blockWritesOutsideWorkingDirectories": true
+     },
+     "sandbox": {
+       "enabled": true,
+       "allowUnsandboxedCommands": false,
+       "excludedCommands": ["clasp *", "npx clasp *", "git push *"],
+       "filesystem": {
+         "allowRead": ["~/.local/node", "~/.local/bin/gitleaks"]
+       }
+     }
+   }
+   ```
+
+   If Node or gitleaks are installed somewhere else on this computer, ask Claude
+   *before* turning this on: "Where are node, clasp and gitleaks installed?" and use
+   those paths.
+4. Ask Claude to test it: a read of `~/.zshrc` should be blocked; `node -v`,
+   `git status`, `clasp --version` and `npm run scan` should work, and the scan should
+   show all four checks running.
+
+**If something goes wrong**
+
+- **All protections switch off at once** (Claude says the sandbox was disabled): the file
+  has a typo, usually a missing final `}` or curly quotes. Claude Code ignores a file it
+  can't read. Ask Claude to check it, then fix and save.
+- **"operation not permitted" or "not installed"** for a tool: it lives in your home
+  folder. Ask Claude which path, and add just that one to `allowRead`.
+
+**Windows:** the paths are different (Node and gitleaks are not in `~/.local`), and the
+sandbox needs a one-time setup there. Ask Claude Code on that PC to work out the right
+version of this block before you paste anything.
 
 ## Daily use
 

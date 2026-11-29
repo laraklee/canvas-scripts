@@ -91,6 +91,14 @@ reviewable steps over large multi-file changes.
 
 ## Workflow
 
+- **Machine check (added 2026-11-29).** At the start of a session, check this computer's
+  personal Claude settings (`~/.claude/settings.json`). If they don't have
+  `blockReadsOutsideWorkingDirectories`, `blockWritesOutsideWorkingDirectories`, and
+  `sandbox.enabled` all set to `true`, tell Lara once, before other work, and offer to
+  walk her through "Lock Claude to the code folder" in SETUP.md (on Windows, work out the
+  right paths first). If a read of that file is blocked, the lock is on: say nothing.
+  Done on the main Mac; still to do on the other two computers. When Lara says they're
+  done, ask whether to remove this item or keep it as a check for new computers.
 - Work inside one project subfolder at a time.
 - **`calendar-builder/` has another editor in Google** (the only project that does).
   Before starting any work there, compare Google with Git (`clasp pull`, then `git
