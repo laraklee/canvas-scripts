@@ -57,13 +57,13 @@ for w in private/blocked-words.txt ../canvas-scripts/private/blocked-words.txt; 
   if [ -f "$w" ]; then WORDS="$w"; break; fi
 done
 if [ -n "$WORDS" ]; then
-  LIST=$(mktemp)
-  grep -vE '^[[:space:]]*(#|$)' "$WORDS" > "$LIST"
-  if [ -s "$LIST" ]; then
+  # The list is kept in memory, not a temp file: in Claude Code's sandbox mktemp can
+  # fail, and a failed temp file used to skip this check while still reporting success.
+  LIST=$(grep -vE '^[[:space:]]*(#|$)' "$WORDS")
+  if [ -n "$LIST" ]; then
     report "Word from the private blocked-words list." < <(
-      grep -nHIiwF -f "$LIST" "${CHECK[@]}" 2>/dev/null)
+      grep -nHIiwF -f <(printf '%s\n' "$LIST") "${CHECK[@]}" 2>/dev/null)
   fi
-  rm -f "$LIST"
 else
   echo "   note: private blocked-words list not found, so only the built-in checks ran."
 fi
