@@ -18,6 +18,9 @@ function walk(p, out) {
   if (!fs.existsSync(p)) return out;
   const stat = fs.statSync(p);
   if (stat.isFile()) return out.push(p), out;
+  // Skip anything that is neither a file nor a folder, such as the empty
+  // placeholders the Linux sandbox puts over protected files.
+  if (!stat.isDirectory()) return out;
   for (const name of fs.readdirSync(p)) {
     if (SKIP_DIRS.has(name)) continue;
     walk(path.join(p, name), out);
