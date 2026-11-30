@@ -108,6 +108,10 @@ reviewable steps over large multi-file changes.
   Done on all three computers (the Mac and both PCs' Linux side, 11/29). Lara chose to
   keep this as a check for new computers: on a new PC, Claude Code work goes on the Linux
   side, with the lock set up there.
+- **Linux updates (next due 2027-01-01).** On a Linux computer, if today is on or after
+  the due date, remind Lara once at the start of the session to run `sudo apt update &&
+  sudo apt upgrade -y` in her own terminal on each PC. When she says it's done, move the
+  due date forward 3 months and commit.
 - Work inside one project subfolder at a time.
 - **`calendar-builder/` has another editor in Google** (the only project that does).
   Before starting any work there, compare Google with Git (`clasp pull`, then `git
