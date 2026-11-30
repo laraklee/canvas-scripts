@@ -91,6 +91,14 @@ reviewable steps over large multi-file changes.
 
 ## Workflow
 
+- **Windows check (added 2026-11-29).** Lara's Windows PC also runs Linux (WSL), and the
+  Linux side is the one to use: the lock is set up and tested there. If this session's
+  platform is Windows (`win32`), not Linux or Mac, then before any other work, including
+  the machine check below, ask her: "This session is on the Windows side of your PC. Did
+  you mean to use the Linux side (Ubuntu)?" If she meant Linux, tell her to open this
+  folder from the Linux side in Claude Code, and do no work here. Continue only if she says
+  Windows is intended. Never edit in both copies between syncs: pull before working here,
+  and push before going back.
 - **Machine check (added 2026-11-29).** At the start of a session, check this computer's
   personal Claude settings (`~/.claude/settings.json`). If they don't have
   `blockReadsOutsideWorkingDirectories`, `blockWritesOutsideWorkingDirectories`, and
