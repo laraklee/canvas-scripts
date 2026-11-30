@@ -105,9 +105,9 @@ reviewable steps over large multi-file changes.
   `sandbox.enabled` all set to `true`, tell Lara once, before other work, and offer to
   walk her through "Lock Claude to the code folder" in SETUP.md (on Windows, work out the
   right paths first). If a read of that file is blocked, the lock is on: say nothing.
-  Done on the main Mac and on one Windows PC's Linux side (11/29); still to do on the
-  third computer. When Lara says it's done, ask whether to remove this item or keep it
-  as a check for new computers.
+  Done on all three computers (the Mac and both PCs' Linux side, 11/29). Lara chose to
+  keep this as a check for new computers: on a new PC, Claude Code work goes on the Linux
+  side, with the lock set up there.
 - Work inside one project subfolder at a time.
 - **`calendar-builder/` has another editor in Google** (the only project that does).
   Before starting any work there, compare Google with Git (`clasp pull`, then `git
